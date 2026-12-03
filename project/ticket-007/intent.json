@@ -1,0 +1,73 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-007",
+  "summary": "Bump outdated dependencies via wellman deps sync",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-007/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "pyproject.toml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "49801e79519d4cdf4978c529eee25f397fda2ad9",
+    "targetBranch": "main",
+    "outcome": "Update outdated dependency floor constraints in pyproject.toml using wellman deps sync under wellmanifest/dependency-updates.",
+    "nonGoals": [
+      "Do not modify runtime OQL parser or execution source code",
+      "Do not publish or bump unverified internal packages outside pyproject.toml"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Apply minimal PyPI-backed and workspace-verified lower-bound dependency updates strictly to pyproject.toml via wellman deps sync.",
+      "components": [
+        {
+          "name": "dependency-manifests",
+          "paths": [
+            "pyproject.toml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit bumping pyproject.toml dependency constraints."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=. pytest -q",
+          "./project/governance-check.sh --base origin/main"
+        ],
+        "evidence": "OQL pytest suite and governance checks pass cleanly after pyproject.toml update."
+      }
+    ]
+  }
+}
