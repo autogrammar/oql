@@ -172,6 +172,14 @@ pytest
 pytest tests/test_cli.py -v
 ```
 
+## Repository metadata maintenance
+
+The GitHub description and topics of this repository are maintained centrally
+by the `org-metadata-sync` workflow in
+[semcod/.github](https://github.com/semcod/.github), which runs on its own
+schedule in metadata-only mode. This repository does not need a local trigger
+workflow or an `ORG_SYNC_PAT` secret.
+
 ## License
 
 Licensed under Apache-2.0.
